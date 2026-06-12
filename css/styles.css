@@ -1,0 +1,74 @@
+/* Estilos personalizados  */
+.producto-card {
+    transition: transform 0.3s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+}
+
+.btn-categoria {
+    transition: all 0.3s ease;
+}
+
+.btn-categoria:hover {
+    transform: scale(1.05);
+}
+
+/* Animaciones para el carrito */
+.carrito-item {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Estilos para el footer */
+footer {
+    background-image: linear-gradient(to bottom, #1a202c, #2d3748);
+}
+
+footer a {
+    transition: color 0.3s ease;
+}
+
+footer .fab {
+    transition: transform 0.3s ease;
+}
+
+footer .fab:hover {
+    transform: translateY(-2px);
+}
+
+/* Efecto hover para los iconos de redes sociales */
+footer .social-icons a:hover {
+    color: #4299e1;
+}
+
+/* Efecto hover para los enlaces del footer */
+footer ul li a {
+    position: relative;
+}
+
+footer ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+footer ul li a:hover::after {
+    width: 100%;
+}

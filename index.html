@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicStore - Tienda de Instrumentos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="bg-blue-600 text-white sticky top-0 z-50">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center">
+                        <i class="fas fa-music text-2xl"></i>
+                        <span class="ml-2 text-xl font-bold">MusicStore</span>
+                    </div>
+
+                    <!-- Navegación Desktop -->
+                    <nav class="hidden md:flex space-x-8" id="menuDesktop">
+                        <a href="#" class="hover:text-blue-200">Inicio</a>
+                        <a href="#" class="hover:text-blue-200">Productos</a>
+                        <a href="#" class="hover:text-blue-200">Ofertas</a>
+                        <a href="#" class="hover:text-blue-200">Contacto</a>
+                    </nav>
+
+                    <!-- Iconos -->
+                    <div class="flex items-center space-x-4">
+                        <button class="hover:text-blue-200">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="hover:text-blue-200">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button id="btnCarrito" class="hover:text-blue-200 relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="contadorCarrito" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                        </button>
+                        <button id="btnMenu" class="md:hidden">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menú móvil -->
+        <div id="menuMovil" class="hidden md:hidden bg-blue-500 text-white">
+            <div class="container mx-auto px-4 py-2">
+                <a href="#" class="block py-2">Inicio</a>
+                <a href="#" class="block py-2">Productos</a>
+                <a href="#" class="block py-2">Ofertas</a>
+                <a href="#" class="block py-2">Contacto</a>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="bg-blue-700 text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    Tu Música, Tu Instrumento
+                </h1>
+                <p class="text-xl mb-8">
+                    Descubre nuestra colección premium de instrumentos musicales
+                </p>
+                <button class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold hover:bg-blue-100 transition">
+                    Ver Catálogo
+                </button>
+            </div>
+        </div>
+
+        <!-- Categorías y Productos -->
+        <div class="container mx-auto px-4 py-8">
+            <!-- Categorías -->
+            <div id="categorias" class="flex flex-wrap justify-center gap-4 mb-8">
+                <!-- Se llenarán dinámicamente -->
+            </div>
+
+            <!-- Productos -->
+            <div id="contenedorProductos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Se llenarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Modal Carrito -->
+        <div id="modalCarrito" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+            <div class="absolute right-0 top-0 h-full w-full md:w-96 bg-white p-6 overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Carrito</h2>
+                    <button id="btnCerrarCarrito" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="contenidoCarrito">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+        </div><footer class="bg-gray-800 text-white py-12">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Columna 1: Logo e información -->
+                    <div>
+                        <h3 class="text-xl font-bold flex items-center">
+                            <i class="fas fa-music mr-2"></i>
+                            MusicStore
+                        </h3>
+                        <p class="text-gray-400 mt-4">
+                            Tu tienda de confianza para instrumentos musicales de calidad. Más de 10 años brindando los mejores productos.
+                        </p>
+                        <div class="mt-4 flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+        
+                    <!-- Columna 2: Enlaces rápidos -->
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Enlaces Rápidos</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Productos</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Ofertas</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+                        </ul>
+                    </div>
+        
+                    <!-- Columna 3: Categorías -->
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Categorías</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Guitarras</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Pianos</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Baterías</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Accesorios</a></li>
+                        </ul>
+                    </div>
+        
+                    <!-- Columna 4: Contacto -->
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Contacto</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-map-marker-alt w-6"></i>
+                                Av. Bolivar, Maracay - Venezuela
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-phone w-6"></i>
+                                (123) 456-7890
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-envelope w-6"></i>
+                                info@musicstore.com
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-clock w-6"></i>
+                                Lun - Sáb: 9:00 AM - 6:00 PM
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+        
+                <!-- Banda inferior -->
+                <div class="mt-8 pt-8 border-t border-gray-700">
+                    <div class="flex flex-col md:flex-row justify-between items-center">
+                        <div class="text-gray-400 text-center md:text-left">
+                            <p>Creado por: Yannay González
+                            <p>Fecha: <script>document.write(new Date().toLocaleDateString())</script></p>
+                        </div>
+                        <!-- Métodos de pago -->
+                        <div class="mt-4 md:mt-0 flex space-x-4">
+                            <i class="fab fa-cc-visa text-2xl text-gray-400"></i>
+                            <i class="fab fa-cc-mastercard text-2xl text-gray-400"></i>
+                            <i class="fab fa-cc-amex text-2xl text-gray-400"></i>
+                            <i class="fab fa-cc-paypal text-2xl text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
